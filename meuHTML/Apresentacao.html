@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vídeo Curto — Larissa Gregório | Tráfego Pago (20s)</title>
+  <!-- Fonte e ícones -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <style>
+    :root{
+      --bg:#0b0e14;
+      --card:#181e29;
+      --text:#f5f7fa;
+      --muted:#b5bed2;
+      --brand:#ff3366;
+      --brand2:#7c5cff;
+      --ok:#33e29a;
+      --radius:28px;
+      --shadow:0 12px 40px rgba(0,0,0,.35);
+    }
+    html,body{height:100%;}
+    body{
+      margin:0; background:var(--bg); color:var(--text);
+      font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial; overflow:hidden;
+    }
+    .frame{
+      position:relative; width:100vw; height:100vh; overflow:hidden;
+      display:flex; align-items:center; justify-content:center;
+      background:
+        radial-gradient(1000px 900px at 10% 10%, rgba(124,92,255,.10), transparent 60%),
+        radial-gradient(1000px 900px at 90% 90%, rgba(255,51,102,.10), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,0));
+    }
+    .safe{
+      position:relative; width:min(1080px, 92vw); height:min(1920px, 92vh);
+      border-radius:var(--radius); box-shadow:var(--shadow);
+      background:linear-gradient(160deg, #10182b, #0a0f18);
+      overflow:hidden;
+      padding:0 0 24px 0;
+    }
+    .hud{position:absolute; inset:0; pointer-events:none;}
+    .logo{
+      position:absolute; top:28px; left:28px; display:flex; align-items:center; gap:14px;
+      font-weight:800; letter-spacing:.2px; text-transform:uppercase; font-size:28px;
+      color:var(--brand2);
+      text-shadow:0 2px 8px rgba(124,92,255,.10);
+    }
+    .logo .dot{width:14px; height:14px; border-radius:50%; background:var(--brand); box-shadow:0 0 24px var(--brand)}
+    .scene{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:48px; text-align:center; opacity:0; transform:translateY(20px);}
+    .scene.active{opacity:1; transform:none; transition:.8s cubic-bezier(.2,.7,.2,1);}
+    .title{font-size:64px; font-weight:800; line-height:1.05; margin:0 0 12px; letter-spacing:-1px;}
+    .title .hl{background:linear-gradient(90deg,var(--brand),var(--brand2)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+    .subtitle{font-size:28px; color:var(--muted); margin:0 0 22px;}
+    .badge{display:inline-flex; align-items:center; gap:10px; padding:10px 16px;
+      background:#181e29; border:1px solid #232b3d; border-radius:999px; color:#f5f7fa; font-weight:600; box-shadow:0 2px 8px rgba(0,0,0,.08);}
+    .stats{display:flex; gap:18px; flex-wrap:wrap; justify-content:center; margin-top:18px;}
+    .stat{background:var(--card); padding:16px 22px; border-radius:16px; border:1px solid #232b3d; font-size:24px; font-weight:700; box-shadow:0 2px 8px rgba(0,0,0,.06);}
+    .stat small{display:block; font-size:14px; color:var(--muted); font-weight:600; margin-top:6px}
+    .cta{display:inline-flex; align-items:center; gap:14px; padding:16px 26px; border-radius:14px; font-weight:800; font-size:24px;
+      background:linear-gradient(90deg,var(--brand),var(--brand2)); color:white; border:none; cursor:pointer;
+      box-shadow:0 8px 24px rgba(255,51,102,.18), 0 4px 12px rgba(124,92,255,.12); transition:box-shadow .2s,transform .2s;}
+    .cta:active{transform:translateY(1px)}
+    .cta.ghost{background:transparent; border:2px solid #232b3d; color:#f5f7fa; box-shadow:none}
+    .prices{display:flex; gap:16px; margin-top:16px; justify-content:center; flex-wrap:wrap;}
+    .price{background:var(--card); border:1px solid #232b3d; border-radius:16px; padding:12px 18px; font-size:22px; font-weight:700}
+    .price del{opacity:.55; margin-right:10px}
+    .photo{width:min(420px, 70%); aspect-ratio:1/1; border-radius:22px; overflow:hidden; border:1px solid #232b3d; margin-top:16px; background:#181e29;
+      display:flex; align-items:center; justify-content:center; box-shadow:0 2px 8px rgba(0,0,0,.10);}
+    .photo img{width:100%; height:100%; object-fit:cover}
+    .watermark{position:absolute; bottom:24px; left:24px; opacity:.14; font-weight:800; letter-spacing:.4px; color:var(--brand2);}
+    .controls{position:absolute; bottom:24px; right:24px; display:flex; gap:10px}
+    .btn{background:#181e29; color:#f5f7fa; border:1px solid #232b3d; padding:10px 14px; border-radius:12px; cursor:pointer; font-weight:700; transition:background .2s;}
+    .btn:hover{background:var(--brand2); color:white;}
+    .btn:active{transform:translateY(1px)}
+    .float{animation:float 4s ease-in-out infinite}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+    @media (max-width: 600px){
+      .title{font-size:32px}
+      .subtitle{font-size:16px}
+      .stat{font-size:14px}
+      .cta{font-size:14px}
+      .photo{width:90vw;}
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <div class="safe" id="safe">
+      <div class="hud">
+        <div class="logo"><span class="dot"></span> Larissa <span style="opacity:.75">Gregório</span></div>
+        <!-- <div class="timer"><div class="bar"><span id="progress"></span></div><span id="timetext">0.0s</span></div> -->
+      </div>
+
+      <!-- Cena 1: Impacto (0-3s) -->
+      <section class="scene" id="s1">
+        <div class="badge"><i class="fa-solid fa-bolt"></i> Oferta imperdível</div>
+        <h1 class="title"><span class="hl">Multiplique</span> suas vendas</h1>
+        <p class="subtitle">Tráfego pago que gera resultado de verdade.</p>
+        <button class="cta float"><i class="fa-solid fa-rocket"></i> Comece agora</button>
+      </section>
+
+      <!-- Cena 2: Autoridade (3-8s) -->
+      <section class="scene" id="s2">
+        <h1 class="title">Larissa Gregório</h1>
+        <p class="subtitle">Especialista em Tráfego Pago</p>
+        <div class="photo">
+          <!-- Troque o src abaixo pela sua foto (ex.: fotos/Larissa.png) -->
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1200" alt="Larissa"/>
+        </div>
+        <div class="stats">
+          <div class="stat">500+ <small>Alunos</small></div>
+          <div class="stat">R$ 2M+ <small>em faturamento</small></div>
+          <div class="stat"><i class="fa-solid fa-certificate"></i> <small>Google/Meta Certified</small></div>
+        </div>
+      </section>
+
+      <!-- Cena 3: Oferta (8-14s) -->
+      <section class="scene" id="s3">
+        <div class="badge"><i class="fa-solid fa-fire"></i> Curso Mais Popular</div>
+        <h1 class="title">Tráfego Pago <span class="hl">Completo</span></h1>
+        <p class="subtitle">Facebook Ads + Google Ads + Estratégias avançadas</p>
+        <div class="prices">
+          <div class="price"><del>R$ 1.497</del> <span>R$ 797</span></div>
+          <div class="price">Certificado incluso</div>
+        </div>
+        <button class="cta"><i class="fa-solid fa-cart-shopping"></i> Comprar agora</button>
+      </section>
+
+      <!-- Cena 4: Benefícios + CTA (14-18s) -->
+      <section class="scene" id="s4">
+        <h1 class="title">Resultados <span class="hl">reais</span></h1>
+        <p class="subtitle">Acompanhamento, métricas e ROI no azul.</p>
+        <div class="stats">
+          <div class="stat"><i class="fa-solid fa-check"></i> Segmentação cirúrgica</div>
+          <div class="stat"><i class="fa-solid fa-check"></i> Criativos que convertem</div>
+          <div class="stat"><i class="fa-solid fa-check"></i> Otimização contínua</div>
+        </div>
+        <button class="cta ghost"><i class="fa-brands fa-whatsapp"></i> Fale no WhatsApp</button>
+      </section>
+
+      <!-- Cena 5: Encerramento (18-20s) -->
+      <section class="scene" id="s5">
+        <h1 class="title">Garanta sua <span class="hl">vaga</span> hoje</h1>
+        <p class="subtitle">@larissagregorio • contato@larissagregorio.com</p>
+        <div class="stats">
+          <div class="stat">Instagram <small>@larissagregorio</small></div>
+          <div class="stat">WhatsApp <small>(11) 99999-9999</small></div>
+          <div class="stat">Site <small>larissagregorio.com</small></div>
+        </div>
+      </section>
+
+      <div class="watermark">Larissa Gregório — Tráfego Pago</div>
+
+      <!-- Controles -->
+      <div class="controls">
+        <button class="btn" id="btnPlay"><i class="fa-solid fa-play"></i> Play</button>
+        <button class="btn" id="btnPause"><i class="fa-solid fa-pause"></i> Pause</button>
+        <button class="btn" id="btnRestart"><i class="fa-solid fa-rotate-left"></i> Reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* Timeline: 0-3, 3-8, 8-14, 14-18, 18-20 (segundos) */
+    const SCENES = [
+      { id:"s1", start:0, end:3 },
+      { id:"s2", start:3, end:8 },
+      { id:"s3", start:8, end:14 },
+      { id:"s4", start:14, end:18 },
+      { id:"s5", start:18, end:20 }
+    ];
+    const total = 20; // duração total em segundos
+
+    // Removido: const progress = document.getElementById('progress');
+    // Removido: const timetext = document.getElementById('timetext');
+    const scenes = SCENES.map(s => ({...s, el: document.getElementById(s.id)}));
+
+    let t0 = null;       // timestamp do início
+    let acc = 0;         // acumulado (ms) quando pausa
+    let playing = false; // estado
+    let raf = null;
+
+    function showScene(time){
+      // time em segundos
+      scenes.forEach(s => {
+        const active = time >= s.start && time < s.end;
+        s.el.classList.toggle('active', active);
+      });
+      // Removido: progress.style.width = pct + '%';
+      // Removido: timetext.textContent = time.toFixed(1) + 's';
+    }
+
+    function loop(ts){
+      if(!playing){ return; }
+      if(t0 == null){ t0 = ts; }
+      const elapsed = (ts - t0 + acc) / 1000; // em s
+      const time = Math.min(total, elapsed);
+      showScene(time);
+      if(time >= total){ // terminou
+        playing = false; cancelAnimationFrame(raf); return; }
+      raf = requestAnimationFrame(loop);
+    }
+
+    function play(){ if(playing) return; playing = true; t0 = null; raf = requestAnimationFrame(loop); }
+    function pause(){ if(!playing) return; playing = false; acc = (performance.now() - (t0||performance.now())) + acc; cancelAnimationFrame(raf); }
+    function restart(){ playing = false; t0 = null; acc = 0; cancelAnimationFrame(raf); showScene(0); }
+
+    document.getElementById('btnPlay').addEventListener('click', play);
+    document.getElementById('btnPause').addEventListener('click', pause);
+    document.getElementById('btnRestart').addEventListener('click', restart);
+
+    // Auto-start ao carregar
+    window.addEventListener('load', ()=>{ restart(); play(); });
+
+    // Atalhos de teclado: espaço play/pause, R reiniciar
+    window.addEventListener('keydown', (e)=>{
+      if(e.code === 'Space'){ e.preventDefault(); playing ? pause() : play(); }
+      if(e.key.toLowerCase() === 'r'){ restart(); play(); }
+    });
+  </script>
+</body>
+</html>
